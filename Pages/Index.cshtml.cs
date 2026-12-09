@@ -38,7 +38,7 @@ public class IndexModel : PageModel
             programmingLanguages = programmingLanguages.ConvertAll(language => language.ToLower());
 
 
-            // Filter job postings where for each job posting if any of its programming languages 
+            // For each job posting if any of its programming languages 
             // is in the list of languages being filtered for it is returned
             jobPostsIQ = jobPostsIQ.Where(j => j.ProgrammingLanguages
                                    .Any(postingLanguage => programmingLanguages.Contains(postingLanguage.Name)));

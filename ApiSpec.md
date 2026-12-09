@@ -38,6 +38,12 @@ This API is for both human users and their agents. Anyone who's looking for a jo
 }
 ```
 
+### JobPostingLanguageDto
+```json
+{ "name": "c#"}
+```
+
+
 ### ProgrammingLanguageDto
 ```json
 { "id": 1, "name": "c#" }
