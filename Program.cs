@@ -21,6 +21,8 @@ options.UseSqlite(builder.Configuration.GetConnectionString("GraduateJobFinderCo
 
 // }
 
+builder.Services.AddOpenApi();
+
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
@@ -48,8 +50,9 @@ app.UseAuthorization();
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
+app.MapOpenApi();
 
-app.MapGet("/api/jobpostings/{id:int}", async (int id, GraduateJobFinderContext db) =>
+app.MapGet("/api/jobpostings/{id:int}", async Task<Results<Ok<JobPostingDto>, NotFound>> (int id, GraduateJobFinderContext db) =>
 {
     var posting = await db.JobPosting
                         .Where(j => j.Id == id)
@@ -66,11 +69,11 @@ app.MapGet("/api/jobpostings/{id:int}", async (int id, GraduateJobFinderContext 
 
     if (posting == null)
     {
-        return Results.NotFound();
+        return TypedResults.NotFound();
     }
 
 
-    return Results.Ok(posting);
+    return TypedResults.Ok(posting);
 });
 
 
@@ -97,14 +100,14 @@ app.MapGet("/api/jobpostings", async (string[]? language, GraduateJobFinderConte
                             j.ProgrammingLanguages.Select(p => new JobPostingLanguageDto(p.Name)).ToList())).ToListAsync();
 
 
-    return Results.Ok(postings);
+    return TypedResults.Ok(postings);
 });
 
 app.MapGet("/api/programminglanguages", async (GraduateJobFinderContext db) =>
 {
     var languages = await db.ProgrammingLanguage.OrderBy(l => l.Name).Select(l => new ProgrammingLanguageDto(l.Id, l.Name)).ToListAsync();
 
-    return Results.Ok(languages);
+    return TypedResults.Ok(languages);
 });
 
 
